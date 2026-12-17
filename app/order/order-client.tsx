@@ -34,7 +34,16 @@ export default function OrderPage(){
    <div className="customer-header-actions"><span className="order-context">{type==="pickup"?t.pickupText:t.orderFor+" "+table}</span><button className="language-switch" onClick={()=>setLanguage(ar?"en":"ar")}><Languages size={16}/>{ar?t.en:t.ar}</button></div>
   </div></header>
   <div className="customer-wrap">
-   <section className="order-welcome-strip">
+   <section className="customer-hero" style={{minHeight:340}}>
+    <div className="hero-copy">
+     <div className="eyebrow"><span/> WELCOME TO TAWOOK BASHA</div>
+     <h1>{ar?"نكهة رائعة.\nوطلب أسهل.":<>Great taste.<br/>A better way to order.</>}</h1>
+     <p>{type==="pickup"?(ar?"اكتشف أطباقك المفضلة واطلبها للاستلام.":"Discover your favourites and order ahead for pickup."): (ar?"اكتشف أطباقك المفضلة واطلب مباشرة إلى طاولتك.":"Discover your favourites and order directly from your table.")}</p>
+     <div className="hero-meta"><span><Utensils size={15}/> Freshly prepared</span><span><Clock3 size={15}/> Easy ordering</span><span><ShoppingBag size={15}/> {type==="pickup"?"Pickup":"Dine-in"}</span></div>
+    </div>
+    <div className="hero-stamp"><span>TB</span><small>TAWOOK BASHA</small></div><div className="hero-glow"/>
+   </section>
+   <section className="order-welcome-strip" style={{marginTop:18}}>
     <div><span className="eyebrow dark">{t.menu}</span><h1>{ar?"اختر من قائمتنا":"Our Menu"}</h1><p>{type==="pickup"?(ar?"اطلب الآن واستلم طلبك من المطعم.":"Choose your favourites for pickup."):(ar?"تصفح القائمة واطلب مباشرة إلى طاولتك.":"Browse all dishes and order straight to your table.")}</p></div>
     <span className="order-mode-pill">{type==="pickup"?t.pickup:(t.table+" "+table)}</span>
    </section>
