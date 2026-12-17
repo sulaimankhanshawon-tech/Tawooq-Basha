@@ -9,6 +9,9 @@ insert into public.restaurant_tables(table_number,is_active)
 values (1,true),(2,true),(3,true),(4,true)
 on conflict (table_number) do update set is_active=true;
 
+alter table public.table_presence drop constraint if exists table_presence_table_number_check;
+alter table public.table_presence add constraint table_presence_table_number_check check (table_number between 1 and 500);
+
 alter table public.restaurant_tables enable row level security;
 drop policy if exists "admin and cashier view restaurant tables" on public.restaurant_tables;
 create policy "admin and cashier view restaurant tables"
