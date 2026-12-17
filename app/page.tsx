@@ -22,8 +22,8 @@ export default function Home() {
             <p>Discover your favourites, order from your table, or choose pickup. Freshly prepared and served with care.</p>
             <div className="hero-meta"><span><Utensils size={15} /> Freshly prepared</span><span><Clock3 size={15} /> Easy ordering</span><span><ShoppingBag size={15} /> Dine-in & pickup</span></div>
             <div style={{ display: "flex", gap: 11, flexWrap: "wrap", marginTop: 28 }}>
-              <Link href="/order" className="add-dish" style={{ padding: "14px 19px", background: "#c65c32", borderRadius: 3, fontSize: 12 }}>Explore our menu <ArrowRight size={16} /></Link>
-              <Link href="/order?type=pickup" className="visit-actions" style={{ padding: "13px 17px", border: "1px solid #ffffff55", color: "#f3e3d2", borderRadius: 3, fontSize: 12 }}>Order for pickup <ShoppingBag size={15} /></Link>
+              <Link href="/order" className="add-dish" style={{ padding: "7px 10px", background: "#c65c32", borderRadius: 3, fontSize: 10 }}>Explore our menu <ArrowRight size={16} /></Link>
+              <Link href="/order?type=pickup" className="visit-actions" style={{ padding: "7px 9px", border: "1px solid #ffffff55", color: "#f3e3d2", borderRadius: 3, fontSize: 10 }}>Order for pickup <ShoppingBag size={15} /></Link>
             </div>
           </div>
           <div className="hero-stamp"><span>TB</span><small>TAWOOK BASHA</small></div><div className="hero-glow" />
