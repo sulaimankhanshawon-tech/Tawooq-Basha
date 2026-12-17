@@ -104,7 +104,7 @@ returns trigger
 language plpgsql
 security definer
 set search_path = ''
-as $$$
+as $$
 declare
   v_phone text;
   v_card public.loyalty_cards%rowtype;
@@ -181,7 +181,7 @@ returns jsonb
 language plpgsql
 security definer
 set search_path = ''
-as $$$
+as $$
 declare
   v_phone text;
   v_card public.loyalty_cards%rowtype;
@@ -248,7 +248,7 @@ returns void
 language plpgsql
 security definer
 set search_path = ''
-as $$$
+as $$
 declare v_role text;
 begin
   select role into v_role from public.profiles where id = auth.uid();
