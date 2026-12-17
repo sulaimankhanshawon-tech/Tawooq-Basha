@@ -14,11 +14,11 @@ const copy={
 export default function OrderPage(){
  const params=useSearchParams(),type=params.get("type")==="pickup"?"pickup":"dine_in";
  const n=Number(params.get("table")||"1"),table=Number.isInteger(n)&&n>0?n:1;
- const [language,setLanguage]=useState<"en"|"ar">("en"),[categories,setCategories]=useState<Category[]>([]),[products,setProducts]=useState<Product[]>([]),[offers,setOffers]=useState<Offer[]>([]);
+ const [language,setLanguage]=useState<"en"|"ar">("en"),[categories,setCategories]=useState<Category[]>([]),[products,setProducts]=useState<Product[]>([]),[offers,setOffers]=useState<Offer[]>([]),[coverImage,setCoverImage]=useState("");
  const [cart,setCart]=useState<Record<string,Line>>({}),[active,setActive]=useState("all"),[loading,setLoading]=useState(true),[sending,setSending]=useState(false),[message,setMessage]=useState(""),[success,setSuccess]=useState<number|null>(null);
  const [name,setName]=useState(""),[phone,setPhone]=useState(""),[notes,setNotes]=useState("");
  const ar=language==="ar",t=copy[language];
- useEffect(()=>{let live=true;(async()=>{try{const db=createClient();const [c,p,o]=await Promise.all([db.from("categories").select("*").order("sort_order"),db.from("products").select("*").eq("is_available",true).order("created_at"),db.from("offers").select("*").eq("is_active",true).lte("starts_at",new Date().toISOString()).or("expires_at.is.null,expires_at.gt."+new Date().toISOString()).order("created_at",{ascending:false})]);if(live){setCategories(c.data||[]);setProducts(p.data||[]);setOffers(o.data||[])}}catch{if(live)setMessage(t.error)}finally{if(live)setLoading(false)}})();return()=>{live=false}},[]);
+ useEffect(()=>{let live=true;(async()=>{try{const db=createClient();const [c,p,o,s]=await Promise.all([db.from("categories").select("*").order("sort_order"),db.from("products").select("*").eq("is_available",true).order("created_at"),db.from("offers").select("*").eq("is_active",true).lte("starts_at",new Date().toISOString()).or("expires_at.is.null,expires_at.gt."+new Date().toISOString()).order("created_at",{ascending:false}),db.from("restaurant_settings").select("cover_image_url").eq("id",1).maybeSingle()]);if(live){setCategories(c.data||[]);setProducts(p.data||[]);setOffers(o.data||[]);setCoverImage(s.data?.cover_image_url||"")}}catch{if(live)setMessage(t.error)}finally{if(live)setLoading(false)}})();return()=>{live=false}},[]);
  useEffect(()=>{if(type!=="dine_in"||table<1||table>500||success!==null)return;let active=true;const touch=async()=>{if(!active)return;const {error}=await createClient().rpc("touch_table_presence",{p_table_number:table});if(error)console.warn("Table presence update failed",error.message)};void touch();const timer=window.setInterval(()=>void touch(),25000);return()=>{active=false;window.clearInterval(timer)}},[type,table,success]);
  const activeProductOffers=offers.filter(o=>o.product_id&&o.discount_type&&o.discount_value&&o.is_active&&new Date(o.starts_at||o.created_at||0)<=new Date()&&(!o.expires_at||new Date(o.expires_at)>new Date()));
  function discountedPrice(p:Product){const offer=activeProductOffers.find(o=>o.product_id===p.id);if(!offer)return Number(p.price);if(offer.discount_type==="percentage")return Math.max(0,Math.round(Number(p.price)*(1-Math.min(Number(offer.discount_value),100)/100)*100)/100);return Math.max(0,Math.round((Number(p.price)-Math.min(Number(offer.discount_value),Number(p.price)))*100)/100)}
@@ -34,7 +34,7 @@ export default function OrderPage(){
    <div className="customer-header-actions"><span className="order-context">{type==="pickup"?t.pickupText:t.orderFor+" "+table}</span><button className="language-switch" onClick={()=>setLanguage(ar?"en":"ar")}><Languages size={16}/>{ar?t.en:t.ar}</button></div>
   </div></header>
   <div className="customer-wrap">
-   <section className="customer-hero" style={{minHeight:340}}>
+   <section className="customer-hero" style={{minHeight:340,...(coverImage?{backgroundImage:`linear-gradient(90deg,rgba(18,20,18,.82),rgba(18,20,18,.32)),url("${coverImage}")`,backgroundSize:"cover",backgroundPosition:"center"}:{})}}>
     <div className="hero-copy">
      <div className="eyebrow"><span/> WELCOME TO TAWOOK BASHA</div>
      <h1>{ar?"نكهة رائعة.\nوطلب أسهل.":<>Great taste.<br/>A better way to order.</>}</h1>
