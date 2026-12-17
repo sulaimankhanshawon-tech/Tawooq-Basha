@@ -3,6 +3,7 @@ import {useCallback,useEffect,useRef,useState} from "react";
 import {useRouter} from "next/navigation";
 import {ChefHat,LogOut,RefreshCw,Volume2,CheckCircle2,Clock3,Utensils} from "lucide-react";
 import {createClient} from "@/lib/supabase/client";
+import type {RealtimeChannel} from "@supabase/supabase-js";
 import type {Order} from "@/lib/types";
 type KitchenOrder=Order & {order_items:NonNullable<Order["order_items"]>};
 export default function KitchenDisplay(){
