@@ -17,7 +17,7 @@ export default function KitchenDisplay(){
  async function logout(){await createClient().auth.signOut();router.push("/")}
  if(!ready)return <main className="container" style={{padding:40,textAlign:"center"}}><ChefHat size={32}/><p>Connecting kitchen display…</p>{notice}</main>;
  const active=orders.filter(o=>o.status!=="ready"),readyOrders=orders.filter(o=>o.status==="ready");
- return <main style={{minHeight:"100vh",background:"#eef3ef",padding:18}}>
+ return <main className="staff-kds" style={{minHeight:"100vh",background:"#eef3ef",padding:18}}>
   <header className="card" style={{padding:"14px 18px",display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap",marginBottom:18}}>
    <div style={{display:"flex",alignItems:"center",gap:12}}><div style={{background:"var(--green)",color:"white",padding:10,borderRadius:12}}><ChefHat size={24}/></div><div><h1 style={{fontSize:23,margin:0}}>Kitchen Display</h1><div className="muted" style={{fontSize:12}}>Tawook Basha · Live order queue · {clock}</div></div></div>
    <div style={{display:"flex",gap:8,alignItems:"center"}}><span className="pill" style={{background:"#fff0d7",color:"#8b5700"}}>{active.length} preparing</span><span className="pill" style={{background:"#dff4e6",color:"#176b45"}}>{readyOrders.length} ready</span><button className="btn btn-outline" onClick={enableAlerts}><Volume2 size={16}/>{sound?"Sound on":"Enable sound"}</button><button className="btn btn-outline" onClick={()=>void load()}><RefreshCw size={16}/></button><button className="btn btn-outline" onClick={logout}><LogOut size={16}/></button></div>
