@@ -501,3 +501,43 @@
  .staff-admin .branding-logo-preview,.staff-admin .branding-cover-preview,.staff-admin .branding-cover-empty{height:180px}
  .staff-admin .admin-brand-lockup>img{width:39px;height:39px}
 }
+
+
+/* Customer loyalty mini-card and stamp-card popup */
+.order-strip-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.loyalty-mini-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 13px;border:1px solid #d8b99f;border-radius:999px;background:#fffaf4;color:#8e492d;font-size:11px;font-weight:900;letter-spacing:.2px;cursor:pointer;box-shadow:0 3px 10px #56351b0c;transition:transform .16s,box-shadow .16s}
+.loyalty-mini-button:hover{transform:translateY(-1px);box-shadow:0 6px 15px #56351b18}
+.loyalty-modal-backdrop{position:fixed;inset:0;z-index:120;background:#17120fba;backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.loyalty-modal{position:relative;width:min(100%,470px);max-height:min(92vh,850px);overflow-y:auto;background:#fffaf3;color:#29221d;border:1px solid #e8d6c4;border-radius:22px;padding:25px;box-shadow:0 25px 90px #0006}
+.loyalty-modal-close{position:absolute;top:15px;right:15px;width:34px;height:34px;border-radius:50%;border:1px solid #e7d8c9;background:#fff;color:#72513e;display:grid;place-items:center;cursor:pointer}
+.loyalty-modal-brand{display:flex;align-items:center;gap:8px;color:#b45b35;font-size:10px;font-weight:900;letter-spacing:2px}
+.loyalty-modal h2{font-family:Georgia,serif;font-size:29px;line-height:1.15;margin:15px 35px 7px 0;color:#29221d}
+.loyalty-modal-subtitle{font-size:12px;line-height:1.6;color:#847568;margin:0 0 17px}
+.loyalty-phone-form{display:flex;gap:8px}
+.loyalty-phone-form input{flex:1;min-width:0;padding:12px 13px;border:1px solid #e2d2c2;border-radius:10px;background:white;color:#29221d;font-size:14px}
+.loyalty-phone-form button{padding:0 14px;border:0;border-radius:10px;background:#b85b35;color:white;font-size:11px;font-weight:900;cursor:pointer}
+.loyalty-phone-form button:disabled{opacity:.5;cursor:not-allowed}
+.loyalty-error{padding:10px 12px;background:#fff0eb;color:#a33d27;border-radius:9px;font-size:12px;line-height:1.5}
+.loyalty-result-card{margin-top:17px;padding:18px;border-radius:17px;background:linear-gradient(145deg,#29231f,#403026);color:#fff7ed;box-shadow:0 12px 28px #39271d26}
+.loyalty-result-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.loyalty-kicker{font-size:9px;letter-spacing:1.7px;color:#e3a77f;font-weight:900}
+.loyalty-result-top h3{font-family:Georgia,serif;font-size:21px;margin:7px 0 3px;color:#fff7ed}
+.loyalty-result-top small{font-size:10px;color:#c9b7a8}
+.loyalty-stamp-total{text-align:right;flex:none}
+.loyalty-stamp-total>b{font-size:25px;color:#f3b17e;white-space:nowrap}
+.loyalty-stamp-total>b small{font-size:14px;color:#d8c6b6}
+.loyalty-stamp-total>span{display:block;font-size:8px;letter-spacing:1.1px;color:#c9b7a8;font-weight:900}
+.loyalty-stamp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0 10px}
+.loyalty-stamp{aspect-ratio:1;border-radius:50%;border:1px dashed #a98e78;background:#fff9f0;color:#a98e78;display:grid;place-items:center;font-size:14px;font-weight:900;box-shadow:inset 0 0 0 3px #ffffff12}
+.loyalty-stamp.earned{border:2px solid #f0ad7b;background:linear-gradient(145deg,#d77b4b,#a84d2c);color:#fff7ed;box-shadow:0 3px 10px #0002}
+.loyalty-stamp-legend{display:flex;justify-content:center;gap:17px;font-size:9px;color:#d9c8b8}
+.loyalty-stamp-legend span{display:flex;align-items:center;gap:5px}
+.loyalty-stamp-legend i{display:inline-block;width:8px;height:8px;border:1px dashed #c5a991;border-radius:50%}
+.loyalty-stamp-legend i.earned-dot{background:#d77b4b;border:1px solid #f0ad7b}
+.loyalty-reward-note{display:flex;align-items:center;gap:9px;margin-top:17px;padding:12px;border:1px solid #8f6046;border-radius:10px;background:#ffffff0c;color:#f4c49e;font-size:11px;font-weight:800;line-height:1.5}
+.loyalty-reward-history{margin-top:14px;padding-top:12px;border-top:1px solid #ffffff24;font-size:11px;color:#e8d8ca}
+.loyalty-reward-history>div{padding-top:7px;color:#f2b98f}
+.loyalty-welcome-icon{width:48px;height:48px;border-radius:50%;background:#fff0df;color:#ad542f;display:grid;place-items:center}
+.loyalty-result-card>h3{font-family:Georgia,serif;color:#fff7ed;margin:12px 0 5px}
+.loyalty-result-card>p{font-size:12px;color:#d9c8b8;line-height:1.6;margin:0}
+@media(max-width:520px){.order-strip-actions{width:100%;justify-content:space-between}.loyalty-mini-button{padding:8px 11px;font-size:10px}.loyalty-modal{padding:20px 16px;border-radius:18px}.loyalty-modal h2{font-size:25px}.loyalty-stamp-grid{gap:8px}.loyalty-stamp-total>b{font-size:22px}}
