@@ -1,4 +1,26 @@
 -- Tawook Basha loyalty stamps: award once per paid + completed order.
+create or replace function public.normalize_loyalty_phone(p_phone text)
+returns text
+language plpgsql
+immutable
+set search_path = ''
+as $
+declare v text;
+begin
+  v := regexp_replace(coalesce(p_phone, ''), '[^0-9]', '', 'g');
+  if v like '00966%' then
+    v := substring(v from 3);
+  elsif v like '966%' then
+    null;
+  elsif v like '05%' then
+    v := '966' || substring(v from 2);
+  elsif v like '5%' then
+    v := '966' || v;
+  end if;
+  return nullif(v, '');
+end;
+$;
+
 create table if not exists public.loyalty_settings (
   id integer primary key default 1 check (id = 1),
   is_enabled boolean not null default true,
@@ -99,7 +121,7 @@ begin
     end if;
   end if;
 
-  v_phone := nullif(regexp_replace(coalesce(new.customer_phone, ''), '[^0-9]', '', 'g'), '');
+  v_phone := public.normalize_loyalty_phone(new.customer_phone);
   if v_phone is null or length(v_phone) < 7 then
     return new;
   end if;
@@ -166,7 +188,7 @@ declare
   v_settings public.loyalty_settings%rowtype;
   v_result jsonb;
 begin
-  v_phone := nullif(regexp_replace(coalesce(p_phone, ''), '[^0-9]', '', 'g'), '');
+  v_phone := public.normalize_loyalty_phone(p_phone);
   if v_phone is null or length(v_phone) < 7 or length(v_phone) > 15 then
     raise exception 'Enter a valid mobile number';
   end if;
