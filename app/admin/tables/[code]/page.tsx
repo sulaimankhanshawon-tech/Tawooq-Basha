@@ -8,7 +8,7 @@ export default function TableQrPage(){
  const params=useParams<{code:string}>();
  const code=String(params.code||"");
  const pickup=code==="pickup";
- const match=code.match(/^table-(10|[1-9])$/);
+ const match=code.match(/^table-(\\d{1,3})$/);
  if(!pickup&&!match)return <main style={{minHeight:"100vh",display:"grid",placeItems:"center",padding:24,fontFamily:"Arial,sans-serif",background:"#f3f8f4"}}><div style={{background:"#fff",padding:32,borderRadius:20,textAlign:"center"}}><h1>QR page not found</h1><Link href="/admin">Back to admin</Link></div></main>;
  const table=match?Number(match[1]):null;
  const title=pickup?"Pickup Order":"Table "+table;
