@@ -1,0 +1,1 @@
+-- Admin-configurable customer footer social media and review links.\nalter table public.restaurant_settings\n  add column if not exists social_links jsonb not null default '[]'::jsonb,\n  add column if not exists review_url text;\n\nupdate public.restaurant_settings set social_links = '[]'::jsonb where social_links is null;\n
