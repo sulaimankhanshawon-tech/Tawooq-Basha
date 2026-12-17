@@ -169,7 +169,7 @@ as $$
 declare v_role text;
 begin
   select role into v_role from public.profiles where id=auth.uid();
-  if v_role not in ('admin','kitchen') then
+  if coalesce(v_role,'') not in ('admin','kitchen') then
     raise exception 'Kitchen access required';
   end if;
   update public.orders
