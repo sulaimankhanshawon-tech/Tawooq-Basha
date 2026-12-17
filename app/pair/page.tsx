@@ -1,8 +1,8 @@
 "use client";
-import {useEffect,useState} from "react";
+import {Suspense,useEffect,useState} from "react";
 import {useRouter,useSearchParams} from "next/navigation";
 import {createClient} from "@/lib/supabase/client";
-export default function PairDevice(){
+function PairDeviceContent(){
  const router=useRouter(),params=useSearchParams(),[message,setMessage]=useState("Connecting this device…");
  useEffect(()=>{let active=true;(async()=>{
   const token=params.get("token");
@@ -21,3 +21,4 @@ export default function PairDevice(){
  })();return()=>{active=false}},[params,router]);
  return <main className="container" style={{maxWidth:480,paddingTop:90,textAlign:"center"}}><div className="card" style={{padding:28}}><div style={{fontSize:42}}>🍗</div><h1>Tawook Basha</h1><p className="muted">{message}</p></div></main>;
 }
+export default function PairDevice(){return <Suspense fallback={<main className="container" style={{padding:80,textAlign:"center"}}>Connecting…</main>}><PairDeviceContent/></Suspense>}
