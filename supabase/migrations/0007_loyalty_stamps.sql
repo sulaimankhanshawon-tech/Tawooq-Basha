@@ -4,7 +4,7 @@ returns text
 language plpgsql
 immutable
 set search_path = ''
-as $
+as $$
 declare v text;
 begin
   v := regexp_replace(coalesce(p_phone, ''), '[^0-9]', '', 'g');
@@ -19,7 +19,7 @@ begin
   end if;
   return nullif(v, '');
 end;
-$;
+$$;
 
 create table if not exists public.loyalty_settings (
   id integer primary key default 1 check (id = 1),
@@ -104,7 +104,7 @@ returns trigger
 language plpgsql
 security definer
 set search_path = ''
-as $$
+as $$$
 declare
   v_phone text;
   v_card public.loyalty_cards%rowtype;
@@ -181,7 +181,7 @@ returns jsonb
 language plpgsql
 security definer
 set search_path = ''
-as $$
+as $$$
 declare
   v_phone text;
   v_card public.loyalty_cards%rowtype;
@@ -248,7 +248,7 @@ returns void
 language plpgsql
 security definer
 set search_path = ''
-as $$
+as $$$
 declare v_role text;
 begin
   select role into v_role from public.profiles where id = auth.uid();
