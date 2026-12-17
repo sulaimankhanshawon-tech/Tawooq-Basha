@@ -167,3 +167,14 @@
  .staff-kds>header h1{font-size:20px!important}
  .staff-kds>header>div:last-child{flex-wrap:wrap}
 }
+
+
+/* Compact QR ordering: put the full menu front and centre. */
+.order-welcome-strip{margin-top:12px;padding:15px 18px;background:#f4ece2;border:1px solid #e5d8c9;border-radius:5px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.order-welcome-strip h1{font-family:Georgia,serif;font-size:clamp(22px,4vw,30px);line-height:1.1;margin:5px 0;color:#29221d}
+.order-welcome-strip p{font-size:12px;color:#76695d;margin:0;line-height:1.5}
+.order-mode-pill{flex:none;background:#29221e;color:#f4e8d9;padding:7px 10px;border-radius:3px;font-size:10px;font-weight:800;letter-spacing:.5px}
+.menu-section{padding-top:22px}
+.category-rail{padding-bottom:12px}
+.category-chip{padding:7px 11px;font-size:10px}
+@media(max-width:600px){.order-welcome-strip{padding:12px;align-items:flex-start}.order-welcome-strip h1{font-size:23px}.order-welcome-strip p{font-size:11px}.order-mode-pill{font-size:9px;padding:6px 8px}.menu-section{padding-top:16px}}
