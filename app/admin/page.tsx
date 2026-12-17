@@ -1,6 +1,6 @@
 "use client";
 import {useCallback,useEffect,useRef,useState} from "react";
-import {useRouter} from "next/navigation";
+import {usePathname,useRouter} from "next/navigation";
 import {Bell,CheckCircle2,LogOut,Plus,RefreshCw,Volume2,QrCode} from "lucide-react";
 import {QRCodeSVG} from "qrcode.react";
 import {createClient} from "@/lib/supabase/client";
@@ -8,8 +8,10 @@ import type {RealtimeChannel} from "@supabase/supabase-js";
 import type {Category,Offer,Order,Product} from "@/lib/types";
 type Tab="orders"|"menu"|"offers"|"tables"|"access";
 export default function AdminPage(){
- const router=useRouter(),audio=useRef<AudioContext|null>(null);
- const [ready,setReady]=useState(false),[email,setEmail]=useState(""),[role,setRole]=useState(""),[tab,setTab]=useState<Tab>("orders");
+ const router=useRouter(),pathname=usePathname(),audio=useRef<AudioContext|null>(null);
+ const section=pathname.split("/")[2]||"orders";
+ const tab:Tab=(["orders","menu","offers","tables","access"].includes(section)?section:"orders") as Tab;
+ const [ready,setReady]=useState(false),[email,setEmail]=useState(""),[role,setRole]=useState("");
  const [orders,setOrders]=useState<Order[]>([]),[products,setProducts]=useState<Product[]>([]),[categories,setCategories]=useState<Category[]>([]),[offers,setOffers]=useState<Offer[]>([]),[tablePresence,setTablePresence]=useState<{table_number:number;last_seen:string}[]>([]),[restaurantTables,setRestaurantTables]=useState<{table_number:number;is_active:boolean}[]>([]);
  const [notice,setNotice]=useState(""),[sound,setSound]=useState(false),[busy,setBusy]=useState(false),[qrCashier,setQrCashier]=useState(""),[qrKitchen,setQrKitchen]=useState("");
  const [pn,setPn]=useState(""),[price,setPrice]=useState(""),[cat,setCat]=useState(""),[img,setImg]=useState(""),[desc,setDesc]=useState(""),[cn,setCn]=useState(""),[photoFile,setPhotoFile]=useState<File|null>(null),[photoBusy,setPhotoBusy]=useState<string|null>(null);
@@ -36,7 +38,7 @@ export default function AdminPage(){
  async function alerts(){ping();setSound(true);if("Notification"in window&&Notification.permission==="default")await Notification.requestPermission()}
  if(!ready)return <main className="container" style={{padding:50,textAlign:"center"}}><p className="muted">Checking staff access and connecting to live orders…</p>{notice}</main>;
  const pending=orders.filter(o=>o.status!=="completed"&&o.status!=="cancelled").length;const occupiedTables=restaurantTables.filter(t=>t.is_active&&tableState(t.table_number)==="Occupied").length;
- return <main className="admin-shell"><aside className="admin-side"><div style={{fontWeight:900,fontSize:19,marginBottom:26}}>🍗 Tawook Basha</div><div style={{fontSize:11,color:"#c5dfcf",marginBottom:15}}>CASHIER CONTROL</div><nav style={{display:"grid",gap:8}}>{(["orders","menu","offers",...(role==="admin"?["tables","access"]:[])] as Tab[]).map(t=><button key={t} onClick={()=>setTab(t)} style={{textAlign:"left",border:0,borderRadius:10,padding:12,color:"white",background:tab===t?"#ffffff24":"transparent",fontWeight:700}}>{t==="orders"?"Live orders":t==="menu"?"Menu manager":t==="offers"?"Offers":t==="tables"?"Table QR codes":"Staff QR access"}</button>)}</nav><div style={{marginTop:32,fontSize:12,color:"#c5dfcf"}}>{email}</div><button onClick={logout} style={{marginTop:15,background:"transparent",border:"1px solid #ffffff55",color:"white",borderRadius:10,padding:10,width:"100%",display:"flex",justifyContent:"center",gap:8}}><LogOut size={16}/> Sign out</button></aside>
+ return <main className="admin-shell"><aside className="admin-side"><div style={{fontWeight:900,fontSize:19,marginBottom:26}}>🍗 Tawook Basha</div><div style={{fontSize:11,color:"#c5dfcf",marginBottom:15}}>CASHIER CONTROL</div><nav style={{display:"grid",gap:8}}>{(["orders","menu","offers",...(role==="admin"?["tables","access"]:[])] as Tab[]).map(t=><button key={t} onClick={()=>router.push("/admin/"+t)} style={{textAlign:"left",border:0,borderRadius:10,padding:12,color:"white",background:tab===t?"#ffffff24":"transparent",fontWeight:700}}>{t==="orders"?"Live orders":t==="menu"?"Menu manager":t==="offers"?"Offers":t==="tables"?"Table QR codes":"Staff QR access"}</button>)}</nav><div style={{marginTop:32,fontSize:12,color:"#c5dfcf"}}>{email}</div><button onClick={logout} style={{marginTop:15,background:"transparent",border:"1px solid #ffffff55",color:"white",borderRadius:10,padding:10,width:"100%",display:"flex",justifyContent:"center",gap:8}}><LogOut size={16}/> Sign out</button></aside>
  <section className="admin-main"><header style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap",marginBottom:22}}><div><h1 style={{fontSize:27,margin:0}}>{tab==="orders"?"Live orders":tab==="menu"?"Menu manager":tab==="offers"?"Offers & promotions":tab==="tables"?"Table QR codes":"Staff QR access"}</h1><p className="muted" style={{margin:"5px 0 0",fontSize:13}}>Restaurant operations · SAR</p></div><div style={{display:"flex",gap:8}}><button className="btn btn-outline" onClick={alerts}><Volume2 size={16}/>{sound?"Alerts on":"Enable alerts"}</button><button className="btn btn-outline" onClick={()=>void load()}><RefreshCw size={16}/></button></div></header>
  {notice&&<div className="card" style={{padding:12,marginBottom:15,display:"flex",justifyContent:"space-between"}}><span><Bell size={16} style={{display:"inline",marginRight:7}}/>{notice}</span><button onClick={()=>setNotice("")}>×</button></div>}
  {tab==="tables"&&role==="admin"&&<div className="card" style={{padding:20}}>
