@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import {useParams} from "next/navigation";
+import {useEffect,useState} from "react";
 import {QRCodeSVG} from "qrcode.react";
 
 export default function TableQrPage(){
@@ -12,7 +13,9 @@ export default function TableQrPage(){
  if(!pickup&&(!match||Number(match[1])>500))return <main style={{minHeight:"100vh",display:"grid",placeItems:"center",padding:24,fontFamily:"Arial,sans-serif",background:"#f3f8f4"}}><div style={{background:"#fff",padding:32,borderRadius:20,textAlign:"center"}}><h1>QR page not found</h1><Link href="/admin">Back to admin</Link></div></main>;
  const table=match?Number(match[1]):null;
  const title=pickup?"Pickup Order":"Table "+table;
- const target=pickup?"https://tawook-basha.vercel.app/order?type=pickup":`https://tawook-basha.vercel.app/order?table=${table}`;
+ const [siteOrigin,setSiteOrigin]=useState("");
+ useEffect(()=>{setSiteOrigin(window.location.origin)},[]);
+ const target=siteOrigin?(pickup?`${siteOrigin}/?type=pickup`:`${siteOrigin}/?table=${table}`):"https://tawooq-basha.vercel.app/";
  return <main style={{minHeight:"100vh",background:"#f1f7f2",padding:"28px 16px",fontFamily:"Arial,Helvetica,sans-serif",display:"flex",flexDirection:"column",alignItems:"center",color:"#173b2a"}}>
   <div className="no-print" style={{width:"100%",maxWidth:720,display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:18}}>
    <Link href="/admin" style={{color:"#176b45",fontWeight:700,textDecoration:"none"}}>← Back to QR codes</Link>
