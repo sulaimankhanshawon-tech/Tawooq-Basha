@@ -15,6 +15,6 @@ export async function POST(request: Request) {
     const db=createClient(url,key,{auth:{persistSession:false}});
     const {data,error}=await db.rpc("create_customer_order",{p_order_type:body.order_type,p_table_number:body.order_type==="dine_in"?body.table_number:null,p_customer_name:typeof body.customer_name==="string"?body.customer_name.slice(0,100):null,p_customer_phone:typeof body.customer_phone==="string"?body.customer_phone.slice(0,30):null,p_notes:typeof body.notes==="string"?body.notes.slice(0,500):null,p_items:items});
     if(error) throw error;
-    return NextResponse.json({order_no:data.order_no,order_id:data.order_id},{status:201});
+    return NextResponse.json({order_no:data.order_no,order_id:data.order_id,tracking_token:data.tracking_token},{status:201});
   } catch(e) { console.error("Order creation failed",e); return NextResponse.json({error:"We could not send your order. Please try again or tell the cashier."},{status:400}); }
 }
