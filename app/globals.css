@@ -256,7 +256,7 @@
   min-height:82px;
   padding:14px clamp(16px,3vw,38px)!important;
   gap:20px!important;
-  background:linear-gradient(112deg,#171513 0%,#25201b 72%,#34251d 100%)!important;
+  background:linear-gradient(112deg,#171513 0%,#25201b 72%,#34251d 100%);
   border-bottom:1px solid #604532!important;
   box-shadow:0 10px 30px #21170f20!important;
 }
