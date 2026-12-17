@@ -12,6 +12,11 @@ on conflict (table_number) do update set is_active=true;
 alter table public.table_presence drop constraint if exists table_presence_table_number_check;
 alter table public.table_presence add constraint table_presence_table_number_check check (table_number between 1 and 500);
 
+drop policy if exists "admin clear table presence" on public.table_presence;
+create policy "admin clear table presence"
+on public.table_presence for delete to authenticated
+using (public.is_admin());
+
 alter table public.restaurant_tables enable row level security;
 drop policy if exists "admin and cashier view restaurant tables" on public.restaurant_tables;
 create policy "admin and cashier view restaurant tables"
