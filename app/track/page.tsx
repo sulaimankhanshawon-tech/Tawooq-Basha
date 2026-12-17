@@ -2,7 +2,7 @@
 import {useCallback,useEffect,useState} from "react";
 import {useSearchParams} from "next/navigation";
 import Link from "next/link";
-import {CheckCircle2,Clock3,ChefHat,PackageCheck,RefreshCw,Utensils,ShoppingBag} from "lucide-react";
+import {CheckCircle2,ChefHat,PackageCheck,Utensils,ShoppingBag} from "lucide-react";
 import {createClient} from "@/lib/supabase/client";
 
 type TrackedOrder={
@@ -32,9 +32,9 @@ export default function TrackOrderPage(){
    if(rpcError)throw rpcError;
    if(!data)throw new Error("We could not find this order. Please check that you opened the tracking link from your order confirmation.");
    setOrder(data as TrackedOrder);setError("");setUpdated(new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}));
-  }catch(e){if(!order)setError(e instanceof Error?e.message:"Order tracking is temporarily unavailable.");}
+  }catch(e){setError(e instanceof Error?e.message:"Order tracking is temporarily unavailable.");}
   finally{setLoading(false)}
- },[orderId,token,order]);
+ },[orderId,token]);
  useEffect(()=>{let alive=true;const run=async()=>{if(alive)await load()};void run();const timer=window.setInterval(()=>void run(),7000);return()=>{alive=false;window.clearInterval(timer)}},[load]);
  const current=order?stages.findIndex(s=>s.key===order.status):-1;
  const money=(n:number)=>new Intl.NumberFormat("en-SA",{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(n))+" SAR";
