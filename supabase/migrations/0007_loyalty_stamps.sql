@@ -150,7 +150,7 @@ $$;
 
 drop trigger if exists orders_award_loyalty_stamp on public.orders;
 create trigger orders_award_loyalty_stamp
-after insert or update of status, payment_status on public.orders
+after insert or update on public.orders
 for each row execute function public.award_loyalty_stamp_for_order();
 
 create or replace function public.get_public_loyalty_card(p_phone text)
