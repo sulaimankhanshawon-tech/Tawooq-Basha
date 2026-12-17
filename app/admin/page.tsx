@@ -1,6 +1,7 @@
 "use client";
 import {useCallback,useEffect,useRef,useState} from "react";
 import {usePathname,useRouter} from "next/navigation";
+import Link from "next/link";
 import {Bell,CheckCircle2,LogOut,Plus,RefreshCw,Volume2,QrCode} from "lucide-react";
 import {QRCodeSVG} from "qrcode.react";
 import {createClient} from "@/lib/supabase/client";
@@ -46,10 +47,10 @@ export default function AdminPage(){
   <div><h2 style={{marginTop:0,marginBottom:6}}>Tawook Basha · Table QR codes</h2><p className="muted" style={{margin:0}}>Manage your active tables. Add a table whenever the restaurant expands.</p></div>
   <button className="btn" onClick={()=>void addTable()}><Plus size={16}/> Add table</button>
  </div>
- <a href="/admin/tables/pickup" style={{display:"flex",alignItems:"center",gap:16,padding:16,marginTop:18,border:"2px solid var(--green)",borderRadius:14,textDecoration:"none",color:"inherit"}}>
+ <Link href="/admin/tables/pickup" style={{display:"flex",alignItems:"center",gap:16,padding:16,marginTop:18,border:"2px solid var(--green)",borderRadius:14,textDecoration:"none",color:"inherit"}}>
   <div style={{width:76,height:76,borderRadius:12,background:"#e8f4ec",display:"grid",placeItems:"center",color:"#176b45"}}><QrCode size={38}/></div>
   <div style={{flex:1}}><b style={{fontSize:17}}>Pickup order QR</b><p className="muted" style={{fontSize:13,margin:"5px 0 0"}}>Customer pickup menu · Separate reusable QR code</p></div><span style={{fontWeight:800,color:"var(--green)"}}>Open page →</span>
- </a>
+ </Link>
  <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",gap:12,marginTop:14}}>
   {restaurantTables.filter(t=>t.is_active).map(t=><div key={t.table_number} className="card" style={{padding:16,display:"flex",alignItems:"center",gap:12,border:"1px solid var(--line)"}}>
    <div style={{width:52,height:52,borderRadius:12,background:"#e8f4ec",display:"grid",placeItems:"center",color:"#176b45"}}><QrCode size={27}/></div>
