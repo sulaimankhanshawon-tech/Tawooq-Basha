@@ -25,3 +25,15 @@ Import this repo into Vercel and add \`NEXT_PUBLIC_SUPABASE_URL\` and \`NEXT_PUB
 
 ## Operations
 Orders are paid at the restaurant; cashier manually marks payment paid. Realtime alerts need cashier to enable sound once due to browser autoplay restrictions. Add the direct Google review URL in \`lib/config.ts\` when available.
+
+
+## Kitchen Display System (KDS)
+- Open \`/kitchen/login\` on the kitchen tablet and sign in with a dedicated Supabase Auth user.
+- Assign kitchen access after the user has signed in once:
+  \`\`\`sql
+  update public.profiles set role='kitchen' where email='KITCHEN_EMAIL';
+  \`\`\`
+- Admin accounts can also access \`/kitchen\`.
+- New customer orders appear automatically in the kitchen queue through Supabase Realtime. Staff tap **Ready to serve** when preparation is complete; the cashier order status updates to Ready.
+- Enable sound/notifications once on the kitchen tablet. Browsers require a user interaction before playing alert audio.
+- Apply the updated migration before enabling kitchen accounts. If the original migration was already run, re-run the complete migration in Supabase SQL Editor; statements are designed to be repeatable.
