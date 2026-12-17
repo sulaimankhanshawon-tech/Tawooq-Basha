@@ -9,7 +9,7 @@ export async function POST(request: Request) {
     if(body.order_type==="dine_in"&&(!Number.isInteger(body.table_number)||body.table_number<1||body.table_number>500)) return NextResponse.json({error:"Invalid table number. Scan your table QR again."},{status:400});
     if(!Array.isArray(body.items)||body.items.length<1||body.items.length>30) return NextResponse.json({error:"Your cart is empty or too large."},{status:400});
     const items=body.items.map((i:{product_id:string;quantity:number})=>({product_id:String(i.product_id),quantity:Number(i.quantity)}));
-    if(items.some(i=>! /^[0-9a-f-]{36}$/i.test(i.product_id)||!Number.isInteger(i.quantity)||i.quantity<1||i.quantity>20)) return NextResponse.json({error:"Invalid cart item."},{status:400});
+    if(items.some((i:{product_id:string;quantity:number})=>! /^[0-9a-f-]{36}$/i.test(i.product_id)||!Number.isInteger(i.quantity)||i.quantity<1||i.quantity>20)) return NextResponse.json({error:"Invalid cart item."},{status:400});
     const db=createClient(url,key,{auth:{persistSession:false}});
     const {data,error}=await db.rpc("create_customer_order",{p_order_type:body.order_type,p_table_number:body.order_type==="dine_in"?body.table_number:null,p_customer_name:typeof body.customer_name==="string"?body.customer_name.slice(0,100):null,p_customer_phone:typeof body.customer_phone==="string"?body.customer_phone.slice(0,30):null,p_notes:typeof body.notes==="string"?body.notes.slice(0,500):null,p_items:items});
     if(error) throw error;
