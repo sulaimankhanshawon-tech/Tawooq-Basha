@@ -88,3 +88,8 @@ end;
 $$;
 revoke all on function public.create_customer_order(text,int,text,text,text,jsonb) from public;
 grant execute on function public.create_customer_order(text,int,text,text,text,jsonb) to anon,authenticated;
+
+do $ begin
+  alter publication supabase_realtime add table public.restaurant_tables;
+exception when duplicate_object then null;
+end $;
