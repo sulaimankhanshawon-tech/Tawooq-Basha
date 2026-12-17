@@ -581,3 +581,40 @@
 .staff-admin .admin-cover-header .admin-tool-active{background:#fff;color:#85472e;border-color:#fff}
 .staff-admin .admin-cover-header .admin-signout{background:#17120f88!important;color:#fff!important;border-color:#ffffff55!important}
 @media(max-width:700px){.staff-admin .admin-topbar.admin-cover-header{min-height:0;padding:14px 13px 12px!important;gap:10px}.staff-admin .admin-cover-header .admin-topbar-head{flex:1 1 130px}.staff-admin .admin-cover-header .admin-topbar-user{margin-left:0}.staff-admin .admin-header-intro h1{font-size:27px}.staff-admin .admin-header-stats{gap:5px}.staff-admin .admin-header-stats span{padding:6px 8px;font-size:7px}.staff-admin .admin-header-stats b{font-size:15px}.staff-admin .admin-cover-header .admin-tool-nav{overflow-x:auto;flex-wrap:nowrap;white-space:nowrap;padding-bottom:2px}.staff-admin .admin-cover-header .admin-tool-nav button{flex:0 0 auto}}
+
+
+/* Daily report screen and A4 print layout */
+.staff-admin .daily-report-controls{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.staff-admin .daily-report-actions{display:flex;align-items:flex-end;gap:9px;flex-wrap:wrap}
+.staff-admin .daily-report-actions label{min-width:170px}
+.staff-admin .daily-report-actions .btn{white-space:nowrap}
+.staff-admin .daily-report-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:18px 0 20px;border-bottom:2px solid #b96842}
+.staff-admin .daily-report-brand{font-size:11px;font-weight:900;letter-spacing:2.5px;color:#a65331}
+.staff-admin .daily-report-heading h2{margin:8px 0 5px!important;font-size:28px!important}
+.staff-admin .daily-report-heading p,.staff-admin .daily-report-generated{font-size:11px;color:#76685c}
+.staff-admin .daily-report-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 24px}
+.staff-admin .daily-report-summary>div{padding:14px;border:1px solid #e3d6c9;border-radius:10px;background:#fbf7f1;display:flex;flex-direction:column;gap:5px;min-width:0}
+.staff-admin .daily-report-summary small{font-size:9px;letter-spacing:1px;font-weight:900;color:#8a7665}
+.staff-admin .daily-report-summary strong{font-size:clamp(16px,2vw,23px);color:#34271f;overflow-wrap:anywhere}
+.staff-admin .daily-report-summary span{font-size:10px;color:#837568}
+.staff-admin .daily-report-print h3{font-size:15px;margin:22px 0 10px}
+.staff-admin .daily-report-table-wrap{overflow-x:auto}
+.staff-admin .daily-report-table-wrap .data-table{min-width:680px}
+.staff-admin .daily-report-footnote{font-size:10px;line-height:1.6;color:#76685c;margin-top:18px}
+@media(max-width:700px){.staff-admin .daily-report-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.staff-admin .daily-report-heading{display:block}.staff-admin .daily-report-generated{margin-top:8px}}
+@media print{
+ @page{size:A4 portrait;margin:12mm}
+ html,body{background:#fff!important}
+ body *{visibility:hidden!important}
+ #daily-report-print,#daily-report-print *{visibility:visible!important}
+ #daily-report-print{position:absolute!important;left:0!important;top:0!important;width:100%!important;padding:0!important;margin:0!important;background:#fff!important;color:#211b16!important;border:0!important;box-shadow:none!important}
+ #daily-report-print .daily-report-heading{padding-top:0}
+ #daily-report-print .daily-report-summary{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ #daily-report-print .daily-report-summary>div{background:#fff!important;padding:9px;border:1px solid #ccc;break-inside:avoid}
+ #daily-report-print .daily-report-summary strong{font-size:15px}
+ #daily-report-print .table-wrap{overflow:visible!important;border:0!important;box-shadow:none!important}
+ #daily-report-print .data-table{min-width:0!important;width:100%!important;font-size:8px!important;table-layout:auto}
+ #daily-report-print .data-table th,#daily-report-print .data-table td{padding:5px 4px!important;white-space:normal!important;word-break:break-word}
+ #daily-report-print .daily-report-footnote{font-size:8px}
+ #daily-report-print tr{break-inside:avoid}
+}
