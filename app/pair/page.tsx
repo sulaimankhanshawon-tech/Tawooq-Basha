@@ -9,8 +9,9 @@ export default function PairDevice(){
   if(!token){setMessage("QR code is missing. Scan the latest staff QR code.");return}
   try{
    const db=createClient();
-   const {data:{user}}=await db.auth.getUser();
-   if(!user){const {error}=await db.auth.signInAnonymously();if(error)throw new Error("Device pairing is not enabled yet. Ask the administrator to enable Anonymous Sign-ins in Supabase.");}
+   await db.auth.signOut();
+   const {error:anonymousError}=await db.auth.signInAnonymously();
+   if(anonymousError)throw new Error("Device pairing is not enabled yet. Ask the administrator to enable Anonymous Sign-ins in Supabase.");
    const {data:role,error}=await db.rpc("claim_staff_qr_token",{p_token:token});
    if(error)throw error;
    if(!active)return;
