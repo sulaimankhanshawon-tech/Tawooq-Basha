@@ -143,3 +143,42 @@ drop policy if exists "admin upload menu images" on storage.objects;
 create policy "admin upload menu images" on storage.objects for insert to authenticated with check(bucket_id='menu-images' and public.is_admin());
 drop policy if exists "admin update menu images" on storage.objects;
 create policy "admin update menu images" on storage.objects for update to authenticated using(bucket_id='menu-images' and public.is_admin()) with check(bucket_id='menu-images' and public.is_admin());
+
+
+-- Kitchen staff can see incoming orders and mark an order ready for service.
+alter table public.profiles drop constraint if exists profiles_role_check;
+alter table public.profiles add constraint profiles_role_check check (role in ('staff','admin','kitchen'));
+
+drop policy if exists "kitchen read orders" on public.orders;
+create policy "kitchen read orders" on public.orders
+for select to authenticated using (
+  exists(select 1 from public.profiles p where p.id=auth.uid() and p.role in ('admin','kitchen'))
+);
+drop policy if exists "kitchen read order items" on public.order_items;
+create policy "kitchen read order items" on public.order_items
+for select to authenticated using (
+  exists(select 1 from public.profiles p where p.id=auth.uid() and p.role in ('admin','kitchen'))
+);
+
+create or replace function public.kitchen_mark_order_ready(p_order_id uuid)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare v_role text;
+begin
+  select role into v_role from public.profiles where id=auth.uid();
+  if v_role not in ('admin','kitchen') then
+    raise exception 'Kitchen access required';
+  end if;
+  update public.orders
+  set status='ready'
+  where id=p_order_id and status in ('new','preparing');
+  if not found then
+    raise exception 'Order is no longer waiting for preparation';
+  end if;
+end;
+$$;
+revoke all on function public.kitchen_mark_order_ready(uuid) from public, anon;
+grant execute on function public.kitchen_mark_order_ready(uuid) to authenticated;
