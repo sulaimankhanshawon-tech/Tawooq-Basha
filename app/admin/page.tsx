@@ -42,6 +42,10 @@ export default function AdminPage(){
   <div><h2 style={{marginTop:0,marginBottom:6}}>Tawook Basha · Table QR codes</h2><p className="muted" style={{margin:0}}>Ten unique, permanent customer QR codes. Print and place the matching code on each table.</p></div>
   <button className="btn" onClick={()=>window.print()}><QrCode size={16}/> Print table QR codes</button>
  </div>
+ <div className="card" style={{padding:16,marginTop:18,display:"flex",alignItems:"center",gap:18,flexWrap:"wrap",border:"2px solid var(--green)"}}>
+  <div style={{textAlign:"center"}}><h3 style={{margin:"0 0 10px"}}>Pickup order QR</h3><QRCodeSVG value={typeof window!=="undefined"?window.location.origin+"/order?type=pickup":"https://tawook-basha.vercel.app/order?type=pickup"} size={170} level="H" includeMargin/><p className="muted" style={{fontSize:12,marginBottom:0}}>Scan to place a pickup order</p></div>
+  <div style={{flex:1,minWidth:180}}><b>Customer pickup QR</b><p className="muted" style={{fontSize:13}}>This is a separate, reusable customer QR code. It opens the menu in Pickup mode, has no table number, and sends orders to the cashier as Pickup. Customers pay when collecting their order.</p></div>
+ </div>
  <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",gap:14,marginTop:20}}>
   {Array.from({length:10},(_,i)=>i+1).map(n=><div key={n} className="card" style={{padding:14,textAlign:"center",border:"1px solid var(--line)"}}>
    <h3 style={{margin:"0 0 10px"}}>Table {n}</h3>
