@@ -30,7 +30,7 @@ Orders are paid at the restaurant; cashier manually marks payment paid. Realtime
 ## Passwordless staff QR access
 - Run `supabase/migrations/0002_staff_qr_pairing.sql` after the original migration.
 - Enable Anonymous Sign-Ins in Supabase Authentication settings.
-- An administrator opens `/admin` → **Staff QR access** and generates separate QR codes for cashier and kitchen. Each code expires after 15 minutes and can pair one device only.
+- An administrator opens `/admin` → **Staff QR access** and generates separate QR codes for cashier and kitchen. Each code is permanent and reusable until the administrator regenerates it.
 - Scan each QR once on the intended device. The device stays paired in its browser session; no username or password is required.
 - Generate a replacement QR when adding or replacing a terminal. A paired device can be disconnected with the sign-out button.
 - Cashier and kitchen QR roles are separate. Only an admin can issue QR codes; cashier devices cannot issue codes or administer staff profiles.
