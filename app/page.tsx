@@ -1,18 +1,43 @@
 import Link from "next/link";
-import { ArrowRight, ChefHat, Clock3, MapPin, ShoppingBag, Utensils } from "lucide-react";
+import { ArrowRight, ChefHat, Clock3, MapPin, ShoppingBag, Utensils, Instagram } from "lucide-react";
 import { restaurant } from "@/lib/config";
+
 export default function Home() {
- return <main className="container" style={{paddingTop:28,paddingBottom:50}}>
-  <header style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:28}}>
-   <div style={{display:"flex",alignItems:"center",gap:10}}><div style={{background:"var(--green)",color:"white",borderRadius:13,padding:11}}><ChefHat/></div><div><b style={{fontSize:19}}>Tawook Basha</b><div className="muted" style={{fontSize:12}}>Restaurant ordering</div></div></div>
-   <span className="muted" style={{fontSize:12}}>Staff: scan your private QR</span>
-  </header>
-  <section className="hero"><div style={{maxWidth:560}}><span className="pill" style={{background:"#ffffff25",color:"white"}}>WELCOME TO TAWOOK BASHA</span><h1 style={{fontSize:"clamp(34px,6vw,56px)",lineHeight:1.04,letterSpacing:-1.5,margin:"18px 0"}}>Good food.<br/>Easy ordering.</h1><p style={{color:"#d9eee1",lineHeight:1.7}}>Scan the QR code at your table or order for pickup. Choose your favourites and we’ll prepare them fresh.</p><div style={{display:"flex",gap:10,flexWrap:"wrap",marginTop:24}}><Link href="/order?type=pickup" className="btn" style={{background:"#fff",color:"var(--green)"}}>Order pickup <ShoppingBag size={17}/></Link><Link href="/order?type=dine_in&table=1" className="btn" style={{background:"#ffffff20",border:"1px solid #ffffff55"}}>View menu <ArrowRight size={17}/></Link></div></div></section>
-  <section style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:14,marginTop:22}}>
-   <div className="card" style={{padding:20}}><Utensils color="var(--green)"/><h3>Scan & dine in</h3><p className="muted" style={{fontSize:14,lineHeight:1.6}}>Each table has its own QR code. Your order goes straight to the cashier with your table number.</p></div>
-   <div className="card" style={{padding:20}}><ShoppingBag color="var(--green)"/><h3>Pickup orders</h3><p className="muted" style={{fontSize:14,lineHeight:1.6}}>Order ahead and collect when it’s ready. Pickup orders are clearly separated.</p></div>
-   <div className="card" style={{padding:20}}><Clock3 color="var(--green)"/><h3>Pay at the restaurant</h3><p className="muted" style={{fontSize:14,lineHeight:1.6}}>No online payment. Pay the cashier after your meal or when collecting.</p></div>
-  </section>
-  <footer style={{marginTop:28,display:"flex",gap:18,flexWrap:"wrap",fontSize:14}}><a href={restaurant.map} target="_blank" rel="noreferrer"><MapPin size={15} style={{display:"inline",verticalAlign:"middle"}}/> Location & directions</a><a href={restaurant.instagram} target="_blank" rel="noreferrer">Instagram</a></footer>
- </main>;
+  return (
+    <main className="customer-site" dir="ltr">
+      <div className="customer-topline">
+        <span>✦ FRESHLY PREPARED</span><span>TAWOOK BASHA · RESTAURANT</span><span>✦ MADE WITH CARE</span>
+      </div>
+      <header className="customer-header">
+        <div className="customer-header-inner">
+          <div className="customer-brand"><div className="brand-mark"><ChefHat size={22} /></div><div><b>TAWOOK <i>BASHA</i></b><small>GRILL · FLAVOUR · HOSPITALITY</small></div></div>
+          <div className="customer-header-actions"><span className="order-context">WELCOME</span><Link href="/order" className="language-switch">Explore menu <ArrowRight size={15} /></Link></div>
+        </div>
+      </header>
+      <div className="customer-wrap">
+        <section className="customer-hero" style={{ minHeight: 370 }}>
+          <div className="hero-copy">
+            <div className="eyebrow"><span /> WELCOME TO TAWOOK BASHA</div>
+            <h1>Great taste.<br />A better way to order.</h1>
+            <p>Discover your favourites, order from your table, or choose pickup. Freshly prepared and served with care.</p>
+            <div className="hero-meta"><span><Utensils size={15} /> Freshly prepared</span><span><Clock3 size={15} /> Easy ordering</span><span><ShoppingBag size={15} /> Dine-in & pickup</span></div>
+            <div style={{ display: "flex", gap: 11, flexWrap: "wrap", marginTop: 28 }}>
+              <Link href="/order" className="add-dish" style={{ padding: "14px 19px", background: "#c65c32", borderRadius: 3, fontSize: 12 }}>Explore our menu <ArrowRight size={16} /></Link>
+              <Link href="/order?type=pickup" className="visit-actions" style={{ padding: "13px 17px", border: "1px solid #ffffff55", color: "#f3e3d2", borderRadius: 3, fontSize: 12 }}>Order for pickup <ShoppingBag size={15} /></Link>
+            </div>
+          </div>
+          <div className="hero-stamp"><span>TB</span><small>TAWOOK BASHA</small></div><div className="hero-glow" />
+        </section>
+        <section className="customer-section">
+          <div className="customer-section-head"><div><div className="eyebrow dark"><span /> SIMPLE · QUICK · DELICIOUS</div><h2>Your table. Your favourites.</h2></div><span className="section-flourish">✳</span></div>
+          <div className="offer-rail">
+            <article className="premium-offer"><div className="offer-icon"><Utensils size={20} /></div><div className="offer-copy"><span>DINE IN</span><b>Scan. Choose. Enjoy.</b><small>Scan the QR code at your table to order directly.</small></div><strong>01<small>TABLE</small></strong></article>
+            <article className="premium-offer"><div className="offer-icon"><ShoppingBag size={20} /></div><div className="offer-copy"><span>PICKUP</span><b>Order ahead.</b><small>Choose your favourites and collect when ready.</small></div><strong>02<small>TO GO</small></strong></article>
+          </div>
+        </section>
+        <section className="customer-visit"><div><div className="eyebrow"><span /> COME VISIT US</div><h2>We look forward to serving you.</h2><p>Find our location or follow Tawook Basha for updates.</p></div><div className="visit-actions"><a href={restaurant.map} target="_blank" rel="noreferrer"><MapPin size={15} /> Directions</a><a href={restaurant.instagram} target="_blank" rel="noreferrer"><Instagram size={15} /> Instagram</a></div></section>
+        <footer className="customer-footer"><span>TAWOOK BASHA</span><span>GOOD FOOD · GOOD MOMENTS</span></footer>
+      </div>
+    </main>
+  );
 }
