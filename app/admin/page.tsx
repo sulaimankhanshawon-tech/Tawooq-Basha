@@ -39,21 +39,19 @@ export default function AdminPage(){
  {notice&&<div className="card" style={{padding:12,marginBottom:15,display:"flex",justifyContent:"space-between"}}><span><Bell size={16} style={{display:"inline",marginRight:7}}/>{notice}</span><button onClick={()=>setNotice("")}>×</button></div>}
  {tab==="tables"&&role==="admin"&&<div className="card" style={{padding:20}}>
  <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap"}}>
-  <div><h2 style={{marginTop:0,marginBottom:6}}>Tawook Basha · Table QR codes</h2><p className="muted" style={{margin:0}}>Ten unique, permanent customer QR codes. Print and place the matching code on each table.</p></div>
-  <button className="btn" onClick={()=>window.print()}><QrCode size={16}/> Print table QR codes</button>
+  <div><h2 style={{marginTop:0,marginBottom:6}}>Tawook Basha · Table QR codes</h2><p className="muted" style={{margin:0}}>Open each QR code on its own branded page, then print and place it at the matching table.</p></div>
  </div>
- <div className="card" style={{padding:16,marginTop:18,display:"flex",alignItems:"center",gap:18,flexWrap:"wrap",border:"2px solid var(--green)"}}>
-  <div style={{textAlign:"center"}}><h3 style={{margin:"0 0 10px"}}>Pickup order QR</h3><QRCodeSVG value={typeof window!=="undefined"?window.location.origin+"/order?type=pickup":"https://tawook-basha.vercel.app/order?type=pickup"} size={170} level="H" includeMargin/><p className="muted" style={{fontSize:12,marginBottom:0}}>Scan to place a pickup order</p></div>
-  <div style={{flex:1,minWidth:180}}><b>Customer pickup QR</b><p className="muted" style={{fontSize:13}}>This is a separate, reusable customer QR code. It opens the menu in Pickup mode, has no table number, and sends orders to the cashier as Pickup. Customers pay when collecting their order.</p></div>
+ <a href="/admin/tables/pickup" style={{display:"flex",alignItems:"center",gap:16,padding:16,marginTop:18,border:"2px solid var(--green)",borderRadius:14,textDecoration:"none",color:"inherit"}}>
+  <div style={{width:76,height:76,borderRadius:12,background:"#e8f4ec",display:"grid",placeItems:"center",color:"#176b45"}}><QrCode size={38}/></div>
+  <div style={{flex:1}}><b style={{fontSize:17}}>Pickup order QR</b><p className="muted" style={{fontSize:13,margin:"5px 0 0"}}>Customer pickup menu · Separate reusable QR code</p></div><span style={{fontWeight:800,color:"var(--green)"}}>Open page →</span>
+ </a>
+ <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",gap:12,marginTop:14}}>
+  {Array.from({length:10},(_,i)=>i+1).map(n=><a key={n} href={"/admin/tables/table-"+n} className="card" style={{padding:16,display:"flex",alignItems:"center",gap:12,textDecoration:"none",color:"inherit",border:"1px solid var(--line)"}}>
+   <div style={{width:52,height:52,borderRadius:12,background:"#e8f4ec",display:"grid",placeItems:"center",color:"#176b45"}}><QrCode size={27}/></div>
+   <div style={{flex:1}}><b>Table {n}</b><div className="muted" style={{fontSize:12,marginTop:3}}>Customer QR code</div></div><span style={{color:"var(--green)",fontWeight:800}}>Open →</span>
+  </a>)}
  </div>
- <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",gap:14,marginTop:20}}>
-  {Array.from({length:10},(_,i)=>i+1).map(n=><div key={n} className="card" style={{padding:14,textAlign:"center",border:"1px solid var(--line)"}}>
-   <h3 style={{margin:"0 0 10px"}}>Table {n}</h3>
-   <QRCodeSVG value={typeof window!=="undefined"?window.location.origin+"/order?table="+n:"https://tawook-basha.vercel.app/order?table="+n} size={170} level="H" includeMargin/>
-   <p className="muted" style={{fontSize:12,marginBottom:0}}>Scan to order at Table {n}</p>
-  </div>)}
- </div>
- <p className="muted" style={{fontSize:12,marginTop:16}}>Each table QR opens the customer menu with its table number selected. Orders will be labelled with the matching table in the cashier and kitchen screens.</p>
+ <p className="muted" style={{fontSize:12,marginTop:16}}>Each QR code opens a separate print-ready Tawook Basha page. Customer QR codes are reusable and do not expire.</p>
  </div>}
  {tab==="access"&&<div className="card" style={{padding:20}}><h2 style={{marginTop:0}}>Generate staff QR codes</h2><p className="muted">These QR codes are permanent and reusable on multiple devices. They do not expire. Regenerating a code immediately revokes the previous code for that role.</p><div style={{display:"flex",gap:10,flexWrap:"wrap",marginBottom:18}}><button className="btn" onClick={()=>void generateStaffQr("cashier")}><QrCode size={16}/> Generate cashier QR</button><button className="btn btn-outline" onClick={()=>void generateStaffQr("kitchen")}><QrCode size={16}/> Generate kitchen QR</button></div><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:16}}>{qrCashier&&<div style={{border:"1px solid var(--line)",borderRadius:12,padding:16,textAlign:"center"}}><h3>Cashier terminal</h3><QRCodeSVG value={qrCashier} size={190} level="H" includeMargin/><p className="muted" style={{fontSize:12}}>Permanent QR · reusable until reset by admin</p></div>}{qrKitchen&&<div style={{border:"1px solid var(--line)",borderRadius:12,padding:16,textAlign:"center"}}><h3>Kitchen display</h3><QRCodeSVG value={qrKitchen} size={190} level="H" includeMargin/><p className="muted" style={{fontSize:12}}>Permanent QR · reusable until reset by admin</p></div>}</div></div>}
  {tab==="orders"&&<><div className="card" style={{padding:18,marginBottom:18}}>
