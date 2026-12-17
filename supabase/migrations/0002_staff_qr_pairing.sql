@@ -35,6 +35,12 @@ create policy "operator upload menu images" on storage.objects for insert to aut
 drop policy if exists "admin update menu images" on storage.objects;
 create policy "operator update menu images" on storage.objects for update to authenticated using(bucket_id='menu-images' and public.is_restaurant_operator()) with check(bucket_id='menu-images' and public.is_restaurant_operator());
 
+
+drop policy if exists "public read available products" on public.products;
+create policy "public read available products" on public.products for select to anon,authenticated using(is_available or public.is_restaurant_operator());
+drop policy if exists "public read active offers" on public.offers;
+create policy "public read active offers" on public.offers for select to anon,authenticated using((is_active and expires_at>now()) or public.is_restaurant_operator());
+
 create or replace function public.issue_staff_qr_token(p_role text)
 returns text language plpgsql security definer set search_path = ''
 as $$
