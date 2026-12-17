@@ -10,12 +10,12 @@ export default function TableQrPage(){
  const code=String(params.code||"");
  const pickup=code==="pickup";
  const match=code.match(/^table-([1-9][0-9]{0,2})$/);
+ const [siteOrigin,setSiteOrigin]=useState("");
+ useEffect(()=>{setSiteOrigin(window.location.origin)},[]);
  if(!pickup&&(!match||Number(match[1])>500))return <main style={{minHeight:"100vh",display:"grid",placeItems:"center",padding:24,fontFamily:"Arial,sans-serif",background:"#f3f8f4"}}><div style={{background:"#fff",padding:32,borderRadius:20,textAlign:"center"}}><h1>QR page not found</h1><Link href="/admin">Back to admin</Link></div></main>;
  const table=match?Number(match[1]):null;
  const title=pickup?"Pickup Order":"Table "+table;
- const [siteOrigin,setSiteOrigin]=useState("");
- useEffect(()=>{setSiteOrigin(window.location.origin)},[]);
- const target=siteOrigin?(pickup?`${siteOrigin}/?type=pickup`:`${siteOrigin}/?table=${table}`):"https://tawooq-basha.vercel.app/";
+ const target=siteOrigin?(pickup?`${siteOrigin}/?type=pickup`:`${siteOrigin}/?table=${table}`):null;
  return <main style={{minHeight:"100vh",background:"#f1f7f2",padding:"28px 16px",fontFamily:"Arial,Helvetica,sans-serif",display:"flex",flexDirection:"column",alignItems:"center",color:"#173b2a"}}>
   <div className="no-print" style={{width:"100%",maxWidth:720,display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:18}}>
    <Link href="/admin" style={{color:"#176b45",fontWeight:700,textDecoration:"none"}}>← Back to QR codes</Link>
@@ -29,7 +29,7 @@ export default function TableQrPage(){
    <div style={{fontSize:25,fontWeight:900,marginBottom:8}}>{title}</div>
    <p style={{fontSize:17,lineHeight:1.5,color:"#53675b",margin:"0 auto 22px",maxWidth:390}}>Scan the QR code for menu and place an order</p>
    <div style={{display:"inline-block",padding:14,border:"2px solid #dcebe0",borderRadius:18,background:"#fff"}}>
-    <QRCodeSVG value={target} size={280} level="H" includeMargin/>
+    {target?<QRCodeSVG value={target} size={280} level="H" includeMargin/>:<div style={{width:280,height:280,display:"grid",placeItems:"center",color:"#53675b"}}>Preparing QR code…</div>}
    </div>
    <p style={{fontSize:13,color:"#6b7e71",margin:"18px 0 0"}}>{pickup?"Order for pickup and pay when collecting.":"Your order will be sent directly to our team."}</p>
    <div style={{marginTop:26,paddingTop:16,borderTop:"1px solid #e5eee7",fontSize:12,fontWeight:700,color:"#176b45",letterSpacing:1}}>THANK YOU FOR CHOOSING TAWOOK BASHA</div>
