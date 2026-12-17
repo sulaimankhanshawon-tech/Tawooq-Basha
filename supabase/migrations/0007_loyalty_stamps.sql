@@ -93,10 +93,10 @@ begin
   if new.status <> 'completed' or new.payment_status <> 'paid' then
     return new;
   end if;
-  if tg_op = 'UPDATE'
-     and old.status = 'completed'
-     and old.payment_status = 'paid' then
-    return new;
+  if tg_op = 'UPDATE' then
+    if old.status = 'completed' and old.payment_status = 'paid' then
+      return new;
+    end if;
   end if;
 
   v_phone := nullif(regexp_replace(coalesce(new.customer_phone, ''), '[^0-9]', '', 'g'), '');
