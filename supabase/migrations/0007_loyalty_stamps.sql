@@ -125,22 +125,23 @@ begin
   insert into public.loyalty_stamp_events(order_id, order_no, phone, cycle_number, stamps_awarded)
   values(new.id, new.order_no, v_phone, v_cycle, v_award);
 
-  update public.loyalty_cards
-  set customer_name = coalesce(nullif(left(trim(coalesce(new.customer_name,'')),100),''), customer_name),
-      lifetime_eligible_orders = lifetime_eligible_orders + 1,
-      current_stamps = current_stamps + v_award,
-      updated_at = now()
-  where phone = v_phone
-  returning * into v_card;
-
-  if v_card.current_stamps >= v_settings.stamps_required then
+  if v_card.current_stamps + v_award >= v_settings.stamps_required then
     insert into public.loyalty_rewards(phone, cycle_number, reward_title)
     values(v_phone, v_cycle, v_settings.reward_title)
     on conflict(phone, cycle_number) do nothing;
 
     update public.loyalty_cards
-    set current_stamps = current_stamps - v_settings.stamps_required,
+    set customer_name = coalesce(nullif(left(trim(coalesce(new.customer_name,'')),100),''), customer_name),
+        lifetime_eligible_orders = lifetime_eligible_orders + 1,
+        current_stamps = v_card.current_stamps + v_award - v_settings.stamps_required,
         cycle_number = cycle_number + 1,
+        updated_at = now()
+    where phone = v_phone;
+  else
+    update public.loyalty_cards
+    set customer_name = coalesce(nullif(left(trim(coalesce(new.customer_name,'')),100),''), customer_name),
+        lifetime_eligible_orders = lifetime_eligible_orders + 1,
+        current_stamps = v_card.current_stamps + v_award,
         updated_at = now()
     where phone = v_phone;
   end if;
